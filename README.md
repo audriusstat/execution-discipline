@@ -37,10 +37,12 @@ Personal (global for one machine): copy each skill directory into
 
 This repo IS `~/.claude` with an allowlist `.gitignore`: the five family skill
 directories, the core skills they compose around (universal-loop,
-karpathy-guidelines, compounding-engineering, deployment-check), CLAUDE.md,
-the playbook, and this manifest are tracked. Everything else in `~/.claude`
-(history, sessions, settings, credentials) is ignored by design — review
-`.gitignore` before adding files.
+karpathy-guidelines, compounding-engineering, deployment-check), the playbook,
+this manifest, and the LICENSE are tracked. Everything else in `~/.claude`
+(history, sessions, settings, credentials, the personal CLAUDE.md) is ignored
+by design — review `.gitignore` before adding files. To wire the family into
+your own global routing, add the composition chain and model-based routing
+lines to your `~/.claude/CLAUDE.md` (see "Composition chain" above).
 
 Note: `skills/verification-before-completion` is a symlink into
 `~/.agents/skills/` (superpowers install); only the link is versioned. Many
