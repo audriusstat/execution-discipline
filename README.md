@@ -56,5 +56,14 @@ install — they are deliberately not tracked here.
   with-skill vs baseline), overhead ≈ +20% time / +5% tokens.
 - Caveat: iteration-1 evals did not discriminate — the baseline also scored
   40/40, so the measured result is "no harm", not proven gain; eval-3's
-  with-skill variant missed findings in orders.py. A harder iteration-2 set
-  (tasks where the baseline actually fails) is still owed.
+  with-skill variant missed findings in orders.py.
+- Iteration-2 (2026-07-07, hardened traps: hidden format contract, deliberate
+  divergence + dynamic dispatch, misleading-symptom truncating writer,
+  off-path audit findings, subtle true/false triage — each trap
+  deterministically verified to fire): still 40/40 vs 40/40; skill arm cost
+  +71.7s / +3903 tokens per eval. Conclusion: on Fable 5 with the global
+  CLAUDE.md discipline active, "no harm, no proven gain" holds even on
+  hardened evals. Confounds recorded in iteration-2/ANALYSIS.md: baseline
+  inherits global CLAUDE.md (not discipline-free) and behavioral grading is
+  report-based. Open questions: weaker-model transfer, clean-profile
+  baseline.
