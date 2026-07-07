@@ -67,3 +67,11 @@ install — they are deliberately not tracked here.
   inherits global CLAUDE.md (not discipline-free) and behavioral grading is
   report-based. Open questions: weaker-model transfer, clean-profile
   baseline.
+- Iteration-3 (2026-07-07, same hardened evals, executor = Haiku 4.5):
+  **weaker-model transfer confirmed (n=1/config)** — with_skill 95% vs
+  baseline 75% (+20 pts) at +33.5s / +4580 tokens. Decisive case: baseline
+  merged the validators, missed the importlib dispatch, shipped both consumer
+  scripts broken (exit 1) while claiming success; recon-first found and fixed
+  the dispatch. Practical routing: skills pay off on cheap-model sessions and
+  subagents; on frontier models they are optional ceremony. Details:
+  iteration-3/ANALYSIS.md.
