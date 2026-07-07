@@ -51,3 +51,14 @@ Canonical over legacy: `two-strike-debug` supersedes `systematic-debugging`;
 `agent-fanout` supersedes `dispatching-parallel-agents`.
 `subagent-driven-development` remains only for full plan execution with
 per-task subagents; delegation *decisions* belong to `agent-fanout`.
+
+Model-based routing (benchmarked 2026-07-07 — see ~/.claude/README.md):
+on frontier models (Fable/Opus) these CLAUDE.md rules already carry the
+discipline — skill invocation there is optional, no measured outcome gain.
+On weaker models the skills are protective, not ceremonial: on Haiku,
+recon-first turned 1/5 good outcomes into 5/5 (p≈0.024) at ~zero extra cost.
+Therefore, when delegating to weaker/cheaper models (haiku subagents, budget
+sessions), explicitly include the matching skill in the delegation prompt —
+"Read and follow ~/.claude/skills/recon-first/SKILL.md" for edits to existing
+code; `agent-fanout` for multi-file sweeps; `adversarial-verify` for findings
+triage; `two-strike-debug` for failures. (Sonnet untested — use judgment.)
