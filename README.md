@@ -84,3 +84,11 @@ install — they are deliberately not tracked here.
   ~zero marginal time/token cost on this eval. Clean-profile arm (global
   CLAUDE.md removed) blocked by the permission classifier — still open.
   Details: iteration-4/ANALYSIS.md.
+- Iteration-5 (2026-07-08, eval-1 routing boundary, Sonnet 5, n=5/arm):
+  Sonnet sits on the frontier side — 5/5 good outcomes in BOTH arms
+  (every baseline found the dispatch and incident #142 unaided; Fisher
+  p=1.0, cost identical). Only skill effect: refusal bias (2/5 with-skill
+  runs declined the merge). Final boundary: the discipline skills pay off
+  at haiku tier and below; Sonnet and up don't need them. Opus deliberately
+  untested (frontier tier, expected null at the highest price). Details:
+  iteration-5/ANALYSIS.md.
