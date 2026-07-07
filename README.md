@@ -75,3 +75,10 @@ install — they are deliberately not tracked here.
   the dispatch. Practical routing: skills pay off on cheap-model sessions and
   subagents; on frontier models they are optional ceremony. Details:
   iteration-3/ANALYSIS.md.
+- Iteration-4 (2026-07-07, eval-1 repeatability, Haiku, n=5/arm): signal
+  REPLICATES — with_skill 5/5 good outcomes (3 correct merges + 2 principled
+  refusals citing incident #142) vs baseline 1/5 (four runs shipped both
+  consumers broken while reporting success); Fisher one-tailed p≈0.024, at
+  ~zero marginal time/token cost on this eval. Clean-profile arm (global
+  CLAUDE.md removed) blocked by the permission classifier — still open.
+  Details: iteration-4/ANALYSIS.md.
