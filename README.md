@@ -35,10 +35,17 @@ Loop → Prove), which acts as the execution engine.
 Personal (global for one machine): copy each skill directory into
 `~/.claude/skills/` — Claude Code registers them for every project.
 
-This repo IS `~/.claude` with an allowlist `.gitignore`: only the five skill
-directories, the playbook, and this manifest are tracked. Everything else in
-`~/.claude` (history, sessions, settings, credentials) is ignored by design —
-review `.gitignore` before adding files.
+This repo IS `~/.claude` with an allowlist `.gitignore`: the five family skill
+directories, the core skills they compose around (universal-loop,
+karpathy-guidelines, compounding-engineering, deployment-check), CLAUDE.md,
+the playbook, and this manifest are tracked. Everything else in `~/.claude`
+(history, sessions, settings, credentials) is ignored by design — review
+`.gitignore` before adding files.
+
+Note: `skills/verification-before-completion` is a symlink into
+`~/.agents/skills/` (superpowers install); only the link is versioned. Many
+other skills in `~/.claude/skills/` are similar symlinks managed by that
+install — they are deliberately not tracked here.
 
 ## Provenance
 
@@ -47,3 +54,7 @@ review `.gitignore` before adding files.
 - Validated 2026-07-07: trigger routing 24/24 across 2 independent judges
   vs 7 competing skills; behavioral evals 40/40 assertions (5 tasks,
   with-skill vs baseline), overhead ≈ +20% time / +5% tokens.
+- Caveat: iteration-1 evals did not discriminate — the baseline also scored
+  40/40, so the measured result is "no harm", not proven gain; eval-3's
+  with-skill variant missed findings in orders.py. A harder iteration-2 set
+  (tasks where the baseline actually fails) is still owed.

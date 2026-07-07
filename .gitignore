@@ -1,10 +1,11 @@
 # Allowlist strategy: ignore everything, track only the fable5-discipline
-# skill family. ~/.claude contains secrets, history and session data that
-# must NEVER be committed.
+# skill family and the core skills it composes around. ~/.claude contains
+# secrets, history and session data that must NEVER be committed.
 /*
 
 !/.gitignore
 !/README.md
+!/CLAUDE.md
 
 !/knowledge/
 /knowledge/*
@@ -17,3 +18,13 @@
 !/skills/agent-fanout/
 !/skills/adversarial-verify/
 !/skills/two-strike-debug/
+
+# Core skills the family composes around (referenced by CLAUDE.md and the
+# family's Relationship sections) — must survive a repo restore.
+!/skills/universal-loop/
+!/skills/karpathy-guidelines/
+!/skills/compounding-engineering/
+!/skills/deployment-check/
+# verification-before-completion is a symlink into ~/.agents/skills
+# (superpowers install) — track the link itself, not contents.
+!/skills/verification-before-completion

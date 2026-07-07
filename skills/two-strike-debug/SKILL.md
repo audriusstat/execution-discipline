@@ -59,3 +59,6 @@ looping on a wrong theory is the most expensive failure mode there is.
 - Runs inside **universal-loop** Step 4 (Loop): the loop counts iterations;
   this protocol makes each iteration count.
 - After the fix, **verification-before-completion** gates the "done" claim.
+- When even re-diagnosis has failed and the user reports failure again,
+  escalate per **compounding-engineering** §5: fresh context, carrying
+  evidence, not hypotheses.
