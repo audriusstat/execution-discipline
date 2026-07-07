@@ -1,0 +1,19 @@
+# Allowlist strategy: ignore everything, track only the fable5-discipline
+# skill family. ~/.claude contains secrets, history and session data that
+# must NEVER be committed.
+/*
+
+!/.gitignore
+!/README.md
+
+!/knowledge/
+/knowledge/*
+!/knowledge/fable5-orchestration-playbook.md
+
+!/skills/
+/skills/*
+!/skills/goal-contract/
+!/skills/recon-first/
+!/skills/agent-fanout/
+!/skills/adversarial-verify/
+!/skills/two-strike-debug/
