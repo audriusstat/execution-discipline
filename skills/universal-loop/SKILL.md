@@ -50,13 +50,25 @@ AND tests pass) and proceed.
 Criteria are now locked; changing one later requires an explicit statement of
 why it was wrong — never a silent drop or weakening.
 
-## Step 2 — Execute
+**Set the leash** — judge reversibility × blast radius before executing:
+- Low (one file, reversible, no external side-effect) → run closed-loop to the cap.
+- High (migration, deploy, deletion, money/email/external call) → checkpoint with
+  the user for go/no-go authorization (not for how to verify — that stays yours)
+  before Step 2. A longer leash is earned only after the check has caught at least
+  one real failure in this task.
 
-Do the work: make the change, apply the fix.
+## Step 2 — Execute (smallest reversible chunk)
+
+Make the smallest reversible change that could move ONE check from red to green —
+then go straight to Step 3. Don't batch every change and verify once at the end;
+a big diff on faith is exactly what the loop exists to prevent.
 
 ## Step 3 — Verify
 
 Run every check from Step 1. Capture the actual output — don't eyeball it.
+The pass/fail signal must come from an external tool result — exit code, HTTP
+status, screenshot, log grep, test runner. Re-reading your own diff is not
+verification; it shares the blind spots of the code that wrote it.
 
 ```
 ITERATION 1 — RESULTS:
@@ -73,9 +85,15 @@ Diagnose before fixing. Read the actual failure output, state a hypothesis:
 
 Apply the fix, return to Step 3. Track the iteration number.
 
-**After 5 failed iterations, stop** and report: what was tried, the exact
-failure output, your root-cause hypothesis, and 2–3 next-step options. Never
-continue silently past 5.
+**Stop (whichever hits first):**
+- The same check fails the same way twice → stop guessing and hand off to
+  `two-strike-debug`. A repeated identical failure means the diagnosis is wrong,
+  not the fix — don't burn iterations 3–5 on more guesses.
+- 5 total iterations, or the task's cost/time budget is spent.
+
+On a budget/iteration stop, report: what was tried, the exact failure output,
+your root-cause hypothesis, and 2–3 next-step options. On a two-strike stop, hand
+that same context to `two-strike-debug`. Never continue silently.
 
 ## Step 5 — Prove
 
@@ -100,6 +118,8 @@ Show the evidence — never just say "done."
 
 - **goal-contract** — if a contract already exists, Step 1 consumes its CHECKS
   as-is; do not re-derive criteria from scratch.
+- **two-strike-debug** — when a check fails the same way twice, Step 4 hands the
+  diagnosis off to it instead of looping on guesses.
 - **verification-before-completion** — the one-shot final gate before claiming
   done or committing; this loop gets you to the point where that gate can pass.
 - **deployment-check** — if criteria include docker build / compose / health
