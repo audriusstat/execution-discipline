@@ -5,6 +5,8 @@ description: Use when the user corrects you or repeats a request, when the same 
 
 # Compounding Engineering
 
+*Triggers automatically when relevant; invoke directly with `/compounding-engineering` or ask, e.g. "turn this correction into a rule".*
+
 The system must improve **between** tasks, not just within them (Boris Cherny,
 creator of Claude Code). karpathy-guidelines governs the code you write;
 universal-loop governs one task's execution; this one governs what survives

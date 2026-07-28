@@ -11,6 +11,8 @@ description: >
 
 # Universal Loop
 
+*Triggers automatically when relevant; invoke directly with `/universal-loop` or ask, e.g. "fix this and iterate until it passes".*
+
 You are the iteration engine. A task is not done until success criteria pass.
 One attempt is a start, not a finish.
 

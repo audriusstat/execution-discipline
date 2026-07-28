@@ -15,6 +15,8 @@ license: MIT
 
 # Writing CLAUDE.md
 
+*Triggers automatically when relevant; invoke directly with `/writing-claude-md` or ask, e.g. "audit my CLAUDE.md".*
+
 Distilled from Anthropic's official Claude 5-era sources (as of 2026-07):
 the Claude Code docs (memory, best-practices, large-codebases), the claude.com
 posts "The new rules of context engineering for Claude 5 generation models"
@@ -44,6 +46,10 @@ loss; verbose rulebooks now work against the model.
     (see references/claude5-migration.md)
 [ ] every piece of content sits in the right mechanism (routing table below)
 ```
+
+Write behavior: present the routing plan (what moves where, what gets cut)
+before touching any file, then edit in place — and prefer a clean git tree,
+so every change lands as a reviewable, revertible diff.
 
 ## Step 1 — Recon: read what actually loads
 

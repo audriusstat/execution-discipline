@@ -6,10 +6,38 @@ debugs — so the same discipline survives on any model and any session.
 Distilled from the Fable 5 orchestration playbook
 (`knowledge/fable5-orchestration-playbook.md`, kept as provenance), but
 model-agnostic in practice — the benchmarked boundary (see Provenance): the
-skills pay off at haiku tier and below; Sonnet-class models and up carry the
+skills pay off at haiku tier and below (the smallest/cheapest models, e.g.
+Haiku 4.5, typically run as subagents); Sonnet-class models and up carry the
 discipline from a short global CLAUDE.md alone.
 
 Formerly `fable5-discipline`; old GitHub URLs redirect here.
+
+## Quickstart
+
+A [Claude Code skill](https://code.claude.com/docs/en/skills) is a folder
+with a `SKILL.md` file. Claude Code reads its description at session start
+and pulls the full instructions in automatically when a task matches; you can
+also invoke one directly (`/writing-claude-md`) or just ask in plain words
+("audit my CLAUDE.md").
+
+Should you install? If you delegate work to haiku-tier subagents — yes, that
+is where these skills measurably pay off. If you only run Sonnet-class models
+and up, you likely don't need the skills themselves: copy the short global
+routing from [`CLAUDE.md.example`](CLAUDE.md.example) instead.
+
+Install everything:
+
+```bash
+git clone --depth 1 https://github.com/audriusstat/execution-discipline
+cp -r execution-discipline/skills/* ~/.claude/skills/
+```
+
+Before copying, check `ls ~/.claude/skills/` for name collisions — these
+skills use generic names like `universal-loop`. Verify in a new Claude Code
+session: type `/` and the skill names appear in the command list. Uninstall
+by deleting a skill's directory. The `verification-before-completion` entry
+is a symlink into a [superpowers](https://github.com/obra/superpowers)
+install; without that install it dangles — safe to delete.
 
 ## The family
 
@@ -18,7 +46,7 @@ Formerly `fable5-discipline`; old GitHub URLs redirect here.
 | `goal-contract` | Backward planning: goal → proofs → runnable checks → steps; checks locked before the first edit. |
 | `recon-first` | Ground truth before change: grep → read → write; discover invariants; look before deleting. |
 | `agent-fanout` | Context firewall: delegation decision tree, three-part delegation contract, pipeline-by-default. |
-| `adversarial-verify` | Refutation over confirmation: skeptic panels, lens diversity, kill count, completeness critic. |
+| `adversarial-verify` | Refutation over confirmation: skeptic panels, lens diversity, kill count (findings a verifier eliminated), completeness critic. |
 | `two-strike-debug` | Diagnosis protocol: reproduce → read → localize → hypothesize; two failed fixes of one kind = wrong diagnosis. |
 
 ## Core and companion skills (also tracked here)
@@ -60,22 +88,28 @@ git sparse-checkout set skills/writing-claude-md
 cp -r skills/writing-claude-md ~/.claude/skills/
 ```
 
-This repo IS `~/.claude` with an allowlist `.gitignore`: the five family skill
-directories, the core skills they compose around (universal-loop,
-karpathy-guidelines, compounding-engineering, deployment-check), the
-writing-claude-md companion, the playbook,
-this manifest, and the LICENSE are tracked. Everything else in `~/.claude`
-(history, sessions, settings, credentials, the personal CLAUDE.md) is ignored
-by design — review `.gitignore` before adding files. To wire the family into
-your own global routing, add the composition chain and model-based routing
-lines to your `~/.claude/CLAUDE.md` (see "Composition chain" above).
+To wire the family into your own global routing, copy
+[`CLAUDE.md.example`](CLAUDE.md.example) to `~/.claude/CLAUDE.md` (or merge
+the parts you want into your existing file).
 
-Note: `skills/verification-before-completion` is a symlink into
-`~/.agents/skills/` (superpowers install); only the link is versioned. Many
-other skills in `~/.claude/skills/` are similar symlinks managed by that
-install — they are deliberately not tracked here.
+## Author's setup — do not replicate blindly
+
+This repo happens to BE the author's `~/.claude` directory, published through
+an allowlist `.gitignore`: only the skill directories listed above, the
+playbook, `CLAUDE.md.example`, this manifest, and the LICENSE are tracked;
+everything else (history, sessions, settings, credentials, the personal
+CLAUDE.md) is ignored by design. As an outside user you should NOT clone this
+repo as your own `~/.claude` — clone it anywhere and copy the `skills/`
+directories you want, as shown in Quickstart.
+`skills/verification-before-completion` is a symlink into `~/.agents/skills/`
+(superpowers install); only the link is versioned, and other symlinked skills
+in the author's setup are deliberately untracked.
 
 ## Provenance
+
+Benchmark analyses cited below (`iteration-N/ANALYSIS.md`) live in the
+author's private eval workspace and are not shipped in this repo; the numbers
+are reported here as measured.
 
 - Source: `knowledge/fable5-orchestration-playbook.md` (thinking path,
   heuristics H1–H10, orchestration pattern catalog §4, debug protocol §6).

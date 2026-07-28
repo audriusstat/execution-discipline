@@ -12,6 +12,8 @@ description: >
 
 # Agent Fan-out
 
+*Triggers automatically when relevant; invoke directly with `/agent-fanout` or ask, e.g. "audit all modules in parallel".*
+
 Context is your scarcest resource; quality degrades as it fills with noise.
 Delegation is a context firewall: the subagent burns ITS context reading
 forty files and returns you a ten-line conclusion.

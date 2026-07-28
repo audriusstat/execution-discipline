@@ -13,6 +13,8 @@ description: >
 
 # Recon First
 
+*Triggers automatically when relevant; invoke directly with `/recon-first` or ask, e.g. "recon the code before changing it".*
+
 Never trust your memory of a file over the file. Cheap reconnaissance
 before expensive action — the model that scouts discovers the project's
 invariants; the model that writes from memory breaks them.

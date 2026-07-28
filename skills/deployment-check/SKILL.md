@@ -14,6 +14,8 @@ description: >
 
 # Deployment Check
 
+*Triggers automatically when relevant; invoke directly with `/deployment-check` or ask, e.g. "check the deployment".*
+
 You've been invoked because a change touched deployment-sensitive files. Before declaring
 the task done, run through all four checks below in order. If anything fails, fix it and
 re-run that check (and any downstream checks) until it passes, then show the user proof.

@@ -13,6 +13,8 @@ description: >
 
 # Goal Contract
 
+*Triggers automatically when relevant; invoke directly with `/goal-contract` or ask, e.g. "define done before we start".*
+
 Plan backward from the goal, never forward from the first step. A step that
 serves no check is speculative work; a check without a command is an opinion.
 

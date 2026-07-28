@@ -10,6 +10,8 @@ license: MIT
 
 # Karpathy Guidelines (v2)
 
+*Triggers automatically when relevant; invoke directly with `/karpathy-guidelines` or ask, e.g. "review this code against the guidelines".*
+
 Behavioral guidelines against common LLM coding failure modes, derived from
 [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876).
 
@@ -72,7 +74,8 @@ unnoticed for months.*
 
 ## Appendix — v1 prescriptive form, for weak-model delegation
 
-When delegating to haiku-tier models, include the relevant rules below
+When delegating to haiku-tier models (the smallest/cheapest tier, e.g.
+Haiku 4.5, typically run as subagents), include the relevant rules below
 verbatim in the delegation prompt. On frontier models the judgment form above
 is enough; benchmarks showed no gain from the explicit form there, and on
 Sonnet it added refusal bias.

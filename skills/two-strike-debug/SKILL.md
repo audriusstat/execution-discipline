@@ -11,6 +11,8 @@ description: >
 
 # Two-Strike Debug
 
+*Triggers automatically when relevant; invoke directly with `/two-strike-debug` or ask, e.g. "diagnose this failure".*
+
 A fix without a confirmed diagnosis is a guess. Two failed guesses of the
 same kind mean the diagnosis is wrong — not the implementation.
 

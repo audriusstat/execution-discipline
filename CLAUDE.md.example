@@ -1,0 +1,57 @@
+<!-- Example global ~/.claude/CLAUDE.md wiring the execution-discipline
+     family. Copy as-is or merge the parts you want. Block-level HTML
+     comments like this one are stripped before Claude sees the file. -->
+
+# Global Claude Instructions
+
+These rules apply in every project, every session.
+
+## Execution: define done, prove with evidence
+
+For any change with a verifiable outcome — code, config, files, commands —
+state the success check before the first edit, and report completion against
+tool results from this session (exit codes, test output, HTTP status), never
+against the diff alone; unverified work is reported as unverified. If a check
+fails the same way twice, stop guessing and diagnose (`two-strike-debug`).
+The full Define → Execute → Verify → Loop → Prove procedure lives in
+`~/.claude/skills/universal-loop/SKILL.md`; on frontier models apply it as
+judgment, and when delegating to weaker models include it verbatim (see Model
+routing below).
+
+Does not apply to: research, questions, explanations, reading code, planning
+discussions — tasks with no runnable check.
+
+## Compounding Engineering
+
+- A user correction becomes a written rule (CLAUDE.md or skill) — a lesson
+  that lives only in the conversation dies at `/clear`.
+- The same manual step recurring a 3rd time → propose automation
+  (hook / lint / slash command / skill).
+- A pattern change that leaves old and new forms coexisting → record the
+  boundary durably (TODO / CLAUDE.md note), never leave it verbal-only.
+
+## Skill layering
+
+`goal-contract` defines DONE before the first edit → `recon-first` establishes
+ground truth before touching unfamiliar code → `universal-loop` executes →
+`agent-fanout` delegates when the work-list exceeds context →
+`adversarial-verify` filters agent-produced findings → `two-strike-debug`
+governs failure diagnosis. `karpathy-guidelines` constrains the code;
+`compounding-engineering` decides what survives the task;
+`writing-claude-md` maintains instruction files themselves.
+When several execution skills match a task, `universal-loop` is the engine;
+the others (e.g. `deployment-check`) compose on top of it, they don't
+replace it.
+
+## Model routing
+
+(Benchmarked boundary — see the execution-discipline README, Provenance.)
+Frontier models (Fable/Opus/Sonnet class): the rules in this file carry the
+discipline — skill invocation is optional.
+Haiku tier (smallest/cheapest models, typically subagents): skills are
+protective, not ceremonial. When delegating to haiku-tier models, include the
+matching skill in the delegation prompt — "Read and follow
+~/.claude/skills/recon-first/SKILL.md" for edits to existing code;
+`agent-fanout` for multi-file sweeps; `adversarial-verify` for findings
+triage; `two-strike-debug` for failures; `universal-loop`'s full procedure and
+the `karpathy-guidelines` appendix for execution tasks.

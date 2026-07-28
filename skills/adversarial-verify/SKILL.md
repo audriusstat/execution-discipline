@@ -12,6 +12,8 @@ description: >
 
 # Adversarial Verify
 
+*Triggers automatically when relevant; invoke directly with `/adversarial-verify` or ask, e.g. "verify these findings — which are real?".*
+
 Plausible-but-wrong findings are the main failure mode of LLM review, and
 verification by confirmation cannot catch them — a confirmer shares the
 finder's biases. Refutation catches them. Silence is a feature: a short
