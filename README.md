@@ -30,14 +30,16 @@ Install everything:
 ```bash
 git clone --depth 1 https://github.com/audriusstat/execution-discipline
 cp -r execution-discipline/skills/* ~/.claude/skills/
+# remove a symlink that dangles unless you use the superpowers install:
+rm -f ~/.claude/skills/verification-before-completion
 ```
 
 Before copying, check `ls ~/.claude/skills/` for name collisions — these
 skills use generic names like `universal-loop`. Verify in a new Claude Code
 session: type `/` and the skill names appear in the command list. Uninstall
-by deleting a skill's directory. The `verification-before-completion` entry
-is a symlink into a [superpowers](https://github.com/obra/superpowers)
-install; without that install it dangles — safe to delete.
+by deleting a skill's directory. (The removed symlink points into a
+[superpowers](https://github.com/obra/superpowers) install — keep it if you
+use that.)
 
 ## The family
 
@@ -74,6 +76,9 @@ The family composes around `universal-loop` (Define Done → Execute → Verify 
 Loop → Prove), which acts as the execution engine.
 
 ## Install
+
+The install-all path, registration check, collisions, and uninstall are in
+Quickstart above. Variants:
 
 Personal (global for one machine): copy each skill directory into
 `~/.claude/skills/` — Claude Code registers them for every project.

@@ -13,7 +13,8 @@ state the success check before the first edit, and report completion against
 tool results from this session (exit codes, test output, HTTP status), never
 against the diff alone; unverified work is reported as unverified. If a check
 fails the same way twice, stop guessing and diagnose (`two-strike-debug`).
-The full Define → Execute → Verify → Loop → Prove procedure lives in
+If the execution-discipline skills are installed, the full Define → Execute →
+Verify → Loop → Prove procedure lives in
 `~/.claude/skills/universal-loop/SKILL.md`; on frontier models apply it as
 judgment, and when delegating to weaker models include it verbatim (see Model
 routing below).
@@ -45,12 +46,15 @@ replace it.
 
 ## Model routing
 
-(Benchmarked boundary — see the execution-discipline README, Provenance.)
-Frontier models (Fable/Opus/Sonnet class): the rules in this file carry the
-discipline — skill invocation is optional.
+<!-- Benchmarked boundary: see the execution-discipline README, Provenance.
+     Delegation lines below assume the skills are installed; without them,
+     keep only the frontier rule. -->
+Frontier models (top tier — Anthropic's Fable/Opus/Sonnet class): the rules
+in this file carry the discipline — skill invocation is optional.
 Haiku tier (smallest/cheapest models, typically subagents): skills are
-protective, not ceremonial. When delegating to haiku-tier models, include the
-matching skill in the delegation prompt — "Read and follow
+protective, not ceremonial. When delegating to haiku-tier models with the
+execution-discipline skills installed, include the matching skill in the
+delegation prompt — "Read and follow
 ~/.claude/skills/recon-first/SKILL.md" for edits to existing code;
 `agent-fanout` for multi-file sweeps; `adversarial-verify` for findings
 triage; `two-strike-debug` for failures; `universal-loop`'s full procedure and
