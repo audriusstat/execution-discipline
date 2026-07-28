@@ -1,10 +1,15 @@
-# fable5-discipline
+# execution-discipline
 
-Execution-discipline skill family for Claude Code, distilled from the Fable 5
-orchestration playbook (`knowledge/fable5-orchestration-playbook.md`). Five
-composable skills that externalize how a top-tier model plans, scouts,
-delegates, verifies, and debugs — so the same discipline survives on any
-model (Opus, Sonnet) and any session.
+Execution-discipline skill family for Claude Code: five composable skills
+that externalize how a top-tier model plans, scouts, delegates, verifies, and
+debugs — so the same discipline survives on any model and any session.
+Distilled from the Fable 5 orchestration playbook
+(`knowledge/fable5-orchestration-playbook.md`, kept as provenance), but
+model-agnostic in practice — the benchmarked boundary (see Provenance): the
+skills pay off at haiku tier and below; Sonnet-class models and up carry the
+discipline from a short global CLAUDE.md alone.
+
+Formerly `fable5-discipline`; old GitHub URLs redirect here.
 
 ## The family
 
@@ -49,8 +54,8 @@ Single skill without cloning everything (example: `writing-claude-md`):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse \
-  https://github.com/audriusstat/fable5-discipline
-cd fable5-discipline
+  https://github.com/audriusstat/execution-discipline
+cd execution-discipline
 git sparse-checkout set skills/writing-claude-md
 cp -r skills/writing-claude-md ~/.claude/skills/
 ```

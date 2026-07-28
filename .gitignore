@@ -1,4 +1,4 @@
-# Allowlist strategy: ignore everything, track only the fable5-discipline
+# Allowlist strategy: ignore everything, track only the execution-discipline
 # skill family and the core skills it composes around. ~/.claude contains
 # secrets, history and session data that must NEVER be committed.
 /*
