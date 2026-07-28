@@ -16,10 +16,15 @@ model (Opus, Sonnet) and any session.
 | `adversarial-verify` | Refutation over confirmation: skeptic panels, lens diversity, kill count, completeness critic. |
 | `two-strike-debug` | Diagnosis protocol: reproduce → read → localize → hypothesize; two failed fixes of one kind = wrong diagnosis. |
 
-Companion: `writing-claude-md` — audits, trims, or creates CLAUDE.md files per
-Anthropic's official Claude 5-era guidance (200-line target, per-line pruning
-test, routing content between CLAUDE.md / skills / path-scoped rules / hooks,
-and the Claude 5 remove-list for migrating older instruction files).
+## Core and companion skills (also tracked here)
+
+| Skill | One line |
+|---|---|
+| `universal-loop` | The execution engine the family composes around: Define Done → Execute → Verify → Loop → Prove. |
+| `karpathy-guidelines` | Code-level guardrails, v2: judgment-level rules with reasons attached — assumptions, simplicity, surgical diffs, verifiable goals, loud errors; v1 prescriptive form kept as an appendix for weak-model delegation. |
+| `compounding-engineering` | Process-level discipline: corrections become written rules; a 3rd recurrence of a manual step becomes automation. |
+| `deployment-check` | Deployment integrity checklist that plugs into universal-loop's verify step. |
+| `writing-claude-md` | Audits, trims, or creates CLAUDE.md files per Anthropic's official Claude 5-era guidance: under-200-line target, per-line pruning test, content routing between CLAUDE.md / skills / path-scoped rules / hooks, and the Claude 5 remove-list for migrating older instruction files. |
 
 ## Composition chain
 
@@ -39,6 +44,16 @@ Loop → Prove), which acts as the execution engine.
 
 Personal (global for one machine): copy each skill directory into
 `~/.claude/skills/` — Claude Code registers them for every project.
+
+Single skill without cloning everything (example: `writing-claude-md`):
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/audriusstat/fable5-discipline
+cd fable5-discipline
+git sparse-checkout set skills/writing-claude-md
+cp -r skills/writing-claude-md ~/.claude/skills/
+```
 
 This repo IS `~/.claude` with an allowlist `.gitignore`: the five family skill
 directories, the core skills they compose around (universal-loop,
