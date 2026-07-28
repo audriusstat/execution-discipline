@@ -16,6 +16,11 @@ model (Opus, Sonnet) and any session.
 | `adversarial-verify` | Refutation over confirmation: skeptic panels, lens diversity, kill count, completeness critic. |
 | `two-strike-debug` | Diagnosis protocol: reproduce → read → localize → hypothesize; two failed fixes of one kind = wrong diagnosis. |
 
+Companion: `writing-claude-md` — audits, trims, or creates CLAUDE.md files per
+Anthropic's official Claude 5-era guidance (200-line target, per-line pruning
+test, routing content between CLAUDE.md / skills / path-scoped rules / hooks,
+and the Claude 5 remove-list for migrating older instruction files).
+
 ## Composition chain
 
 ```
@@ -37,7 +42,8 @@ Personal (global for one machine): copy each skill directory into
 
 This repo IS `~/.claude` with an allowlist `.gitignore`: the five family skill
 directories, the core skills they compose around (universal-loop,
-karpathy-guidelines, compounding-engineering, deployment-check), the playbook,
+karpathy-guidelines, compounding-engineering, deployment-check), the
+writing-claude-md companion, the playbook,
 this manifest, and the LICENSE are tracked. Everything else in `~/.claude`
 (history, sessions, settings, credentials, the personal CLAUDE.md) is ignored
 by design — review `.gitignore` before adding files. To wire the family into

@@ -8,90 +8,96 @@ description: >
 license: MIT
 ---
 
-# Karpathy Guidelines
+# Karpathy Guidelines (v2)
 
-Behavioral guidelines to reduce common LLM coding mistakes, derived from
-[Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876)
-on LLM coding pitfalls.
+Behavioral guidelines against common LLM coding failure modes, derived from
+[Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876).
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial
-tasks, use judgment.
+Rules are stated at judgment level with a reason attached — current models
+generalize from the explanation better than from enumerated prohibitions.
+The appendix keeps the prescriptive form for weak-model delegation.
 
-## 1. Think Before Coding
+## 1. Think before coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+Name your assumptions and open questions before implementing. Where several
+readings of the request exist, present them and recommend one; where a simpler
+approach would serve better, say so — silent compliance hides better options.
+Ask the user only when a genuine decision is theirs to make; otherwise state
+your interpretation and proceed.
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+*Why: hidden assumptions are where wrong implementations start, and surfacing
+one costs a sentence.*
 
-## 2. Simplicity First
+## 2. Simplicity first
 
-**Minimum code that solves the problem. Nothing speculative.**
+Do the simplest thing that works well. Scale the code to the problem as it
+exists today — features, abstractions, and configurability earn their place
+when the request needs them. Change code directly rather than adding flags or
+compatibility shims around it. Comments say what the code cannot:
+constraints, invariants, non-obvious whys.
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+*Why: every speculative branch is code someone must read, test, and maintain
+against a need that may never arrive.*
+
+## 3. Surgical changes
+
+Write changes that read like the surrounding code — match its comment
+density, naming, and idiom. Every changed line traces to the request;
+adjacent code stays as found (mention what you noticed, so the user decides).
+Clean up the orphans your own change created: imports, variables, functions
+now unused.
+
+*Why: reviewers audit the diff; unrelated churn hides the real change and
+widens the blast radius.*
+
+## 4. Verifiable goals
+
+Turn the task into a runnable check before starting — "fix the bug" becomes a
+test that reproduces it. Report completion against tool results from this
+session (exit codes, test output, screenshots), and say plainly when
+something is not yet verified.
+
+*Why: a stated check lets you work independently, and evidence-grounded
+claims are what make "done" trustworthy.*
+
+## 5. Let errors surface
+
+Handle an error where you can do something meaningful with it — a retry, a
+fallback the user asked for, an actionable message. Everywhere else let it
+fail near its cause, loudly; in unattended jobs a non-zero exit beats running
+on values nobody chose.
+
+*Why: a swallowed error is a bug with a delay — that is how failures go
+unnoticed for months.*
+
+## Appendix — v1 prescriptive form, for weak-model delegation
+
+When delegating to haiku-tier models, include the relevant rules below
+verbatim in the delegation prompt. On frontier models the judgment form above
+is enough; benchmarks showed no gain from the explicit form there, and on
+Sonnet it added refusal bias.
+
+- State assumptions explicitly; if uncertain, ask. If multiple
+  interpretations exist, present them — don't pick silently.
+- No features beyond what was asked. No abstractions for single-use code. No
+  speculative "flexibility" or "configurability". No error handling for
+  impossible scenarios. If 200 lines could be 50, rewrite.
 - Comments only for what the code cannot say — constraints, invariants,
   non-obvious whys. No narration, no notes to the reviewer, no docstrings on
   trivial functions.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-## 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it
-work") require constant clarification.
-
-## 5. Let Errors Surface
-
-**Fail fast and loud. A swallowed error is a bug with a delay.**
-
-- try/except only where you handle the error meaningfully — a retry, a
-  fallback the user asked for, an actionable message. Otherwise let it crash
-  near its cause.
-- Never catch-and-continue with a default value that masks a real failure;
-  that is how bugs go unnoticed for months.
-- In unattended jobs a loud non-zero exit beats running on numbers nobody chose.
-
-The test: "If this except block fires in production, will anyone notice?"
-If no — remove it or re-raise.
+- Don't "improve" adjacent code, comments, or formatting. Match existing
+  style. Mention unrelated dead code — don't delete it. Remove
+  imports/variables/functions that your changes made unused.
+- Define success criteria before starting; loop until verified. Every changed
+  line must trace to the request.
+- try/except only where the error is handled meaningfully (retry, requested
+  fallback, actionable message); otherwise let it crash near its cause. Never
+  catch-and-continue with a default that masks a real failure.
 
 ## Related skills
 
 - **universal-loop** — the execute-verify iteration engine for §4.
 - **compounding-engineering** — process-level discipline across sessions;
   these guidelines are code-level.
+- **writing-claude-md** — the same Claude 5 encoding principles applied to
+  instruction files.

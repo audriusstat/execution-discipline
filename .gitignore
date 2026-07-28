@@ -25,6 +25,8 @@
 !/skills/karpathy-guidelines/
 !/skills/compounding-engineering/
 !/skills/deployment-check/
+# Companion skill: CLAUDE.md authoring/audit per Claude 5-era official guidance.
+!/skills/writing-claude-md/
 # verification-before-completion is a symlink into ~/.agents/skills
 # (superpowers install) — track the link itself, not contents.
 !/skills/verification-before-completion
