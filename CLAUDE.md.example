@@ -6,6 +6,15 @@
 
 These rules apply in every project, every session.
 
+## Prompt notation
+
+<!-- Optional. A short personal shorthand pays off mainly because it forces you
+     to state the definition of done. Keep it to a few marks. `/`, `!` and `@`
+     are already reserved by Claude Code. -->
+`>` execute, don't analyse · `~` analyse only, change nothing
+`=` definition of done · `#` scope
+Unmarked prompts read as written; ask before anything irreversible.
+
 ## Execution: define done, prove with evidence
 
 For any change with a verifiable outcome — code, config, files, commands —
@@ -13,11 +22,20 @@ state the success check before the first edit, and report completion against
 tool results from this session (exit codes, test output, HTTP status), never
 against the diff alone; unverified work is reported as unverified. If a check
 fails the same way twice, stop guessing and diagnose (`two-strike-debug`).
-If the execution-discipline skills are installed, the full Define → Execute →
+If the execution-discipline skills are installed, the full Define → Arm → Execute →
 Verify → Loop → Prove procedure lives in
 `~/.claude/skills/universal-loop/SKILL.md`; on frontier models apply it as
 judgment, and when delegating to weaker models include it verbatim (see Model
 routing below).
+
+A command that exits 0 has not necessarily done anything, and a check whose pass
+signal is the *absence* of output must be immune to the tool running it. Confirm
+the effect — a count, a changed file, an answer record — never the exit code.
+Recurring traps: grep wrappers that skip binary-looking input or honour ignore
+files; a shell expanding an unquoted glob before the tool sees it; BSD vs GNU
+flag differences that no-op silently; one `local` expanding every right-hand
+side before any assignment; and shells that do not word-split an unquoted
+scalar, so a list of names arrives as one argument.
 
 Does not apply to: research, questions, explanations, reading code, planning
 discussions — tasks with no runnable check.
@@ -46,16 +64,8 @@ replace it.
 
 ## Model routing
 
-<!-- Benchmarked boundary: see the execution-discipline README, Provenance.
-     Delegation lines below assume the skills are installed; without them,
-     keep only the frontier rule. -->
-Frontier models (top tier — Anthropic's Fable/Opus/Sonnet class): the rules
-in this file carry the discipline — skill invocation is optional.
-Haiku tier (smallest/cheapest models, typically subagents): skills are
-protective, not ceremonial. When delegating to haiku-tier models with the
-execution-discipline skills installed, include the matching skill in the
-delegation prompt — "Read and follow
-~/.claude/skills/recon-first/SKILL.md" for edits to existing code;
-`agent-fanout` for multi-file sweeps; `adversarial-verify` for findings
-triage; `two-strike-debug` for failures; `universal-loop`'s full procedure and
-the `karpathy-guidelines` appendix for execution tasks.
+<!-- Benchmarked boundary: see the execution-discipline README, Provenance. -->
+Delegating to a weaker model needs the matching skill pasted into the delegation
+prompt; frontier models do not. Scope this to the projects where you actually
+delegate — it is not a blanket rule. The table and the benchmark live in
+`~/.claude/skills/agent-fanout/references/model-routing.md`.
