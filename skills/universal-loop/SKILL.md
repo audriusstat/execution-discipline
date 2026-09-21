@@ -44,7 +44,7 @@ SUCCESS CRITERIA:
 |---|---|
 | "tests pass" / "build works" | run it, read output and exit code |
 | "works on phone" / responsive | browser screenshot at 375px |
-| UI or app behavior | launch it (`/run`, `webapp-testing`), look at it |
+| UI or app behavior | launch it (`/run`), look at it |
 | "endpoint returns 200" | `curl -s -o /dev/null -w "%{http_code}"` |
 | "no errors in logs" | capture logs, `grep -c`, read the count |
 | "nothing else broke" | diff behavior against the pre-change baseline |
@@ -67,14 +67,17 @@ A check you have never seen fail is an assumption wearing a check's clothes.
   *Exception:* when producing the red state is itself destructive — production
   health checks, live data, external calls. Then say so in one line and name
   what the check therefore does not prove.
-- **Make it cheap.** The narrowest check that can still fail for the real
-  reason. Narrow check every iteration; full gate once before Step 6.
+- **Make it cheap and quiet.** The narrowest check that can still fail for the
+  real reason, with a quiet reporter — but the count or summary line must
+  survive. Narrow check every iteration; full gate once before Step 6.
 - **No check exists → building one is the first unit of work.** A reproducing
   test, a curl one-liner, a screenshot script. Everything downstream is only as
   trustworthy as this.
-- **Absence of output is not a pass.** Use `command grep -a -c`, `git grep`, or
-  `rg` and read the number; in zsh read `pipestatus`, not `PIPESTATUS`. Blank
-  output usually means the check never ran.
+- **Absence of output is not a pass.** Use `command grep -a -c` or
+  `rg --no-ignore` and read the number — plain `rg` skips ignored paths and
+  `git grep` untracked ones, and both report that as 0; in zsh read
+  `pipestatus`, not `PIPESTATUS`. Blank output usually means the check never
+  ran.
 - **Third manual run → automate it.** A check typed by hand a third time
   becomes a script or a hook (compounding-engineering §2).
 
@@ -135,7 +138,9 @@ hypothesis, and 2–3 next-step options. Never continue silently.
 Not verified: staging deploy (no credentials); log check never seen red.
 ```
 
-Name what you did not verify, and any check whose strength you doubt.
+Name what you did not verify, any check whose strength you doubt, and any
+departure from the stated approach — a departure never applies to criteria,
+leash or stop conditions. For app/UI changes, suggest the user run `/verify`.
 Unverified-and-said-so is honest work; unverified-and-unmentioned is a false
 claim.
 
@@ -144,6 +149,12 @@ claim.
 `/loop`, `/schedule` and background runs need all four: idempotent step,
 deterministic check (script or hook, not a judgment call), explicit stop
 condition, bounded iterations. External side effects stay in-session.
+
+A Stop hook running the Step 2 script is the deterministic gate. `/goal` is
+typed by the user and its evaluator only reads the transcript: suggest it only
+with a turn clause (`or stop after N turns`), and print the red→green output so
+it can be judged. Neither replaces Step 2. Run `/loop` from a fresh session,
+with the locked criteria written to a file first.
 
 ## Anti-patterns — forbidden
 
