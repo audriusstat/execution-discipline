@@ -74,18 +74,18 @@ A check you have never seen fail is an assumption wearing a check's clothes.
   test, a curl one-liner, a screenshot script. Everything downstream is only as
   trustworthy as this.
 - **Absence of output is not a pass.** Use `command grep -a -c` or
-  `rg --no-ignore` and read the number — plain `rg` skips ignored paths and
-  `git grep` untracked ones, and both report that as 0; in zsh read
-  `pipestatus`, not `PIPESTATUS`. Blank output usually means the check never
-  ran.
+  `rg --no-ignore -c --include-zero` and read the number — plain `rg` skips
+  ignored paths and `git grep` untracked ones, and both report that as 0; in
+  zsh read `pipestatus`, not `PIPESTATUS`. Blank output usually means the check
+  never ran.
 - **Third manual run → automate it.** A check typed by hand a third time
-  becomes a script or a hook (compounding-engineering §2).
+  becomes a script; propose a hook rather than adding one.
 
 **Set the leash** — autonomy is earned by the verifier, not by confidence:
 
 | Verifier | Blast radius | Leash |
 |---|---|---|
-| strong (seen red, fast, deterministic) | reversible | closed-loop to the cap, report at the end |
+| strong (seen red, fast, deterministic) | reversible | closed-loop to the cap, no stop for approval |
 | weak or unproven | reversible | closed-loop, but name the weakness in Step 6 |
 | any | irreversible — migration, deploy, deletion, money/email/external call | checkpoint with the user for go/no-go before Step 3 |
 
@@ -93,9 +93,10 @@ Go/no-go authorization is the user's; *how* to verify stays yours.
 
 ## Step 3 — Execute
 
-Smallest reversible change that could move ONE check red→green — then go
-straight to Step 4. Don't batch changes and verify once at the end. If the goal
-needs several checks to move, that is several passes, not a bigger chunk.
+Smallest reversible change that moves a check red→green, then straight to
+Step 4. Independent fixes whose checks report separately (one test per
+function) can share a pass. Changes that touch the same code, or sit behind
+one pass/fail check, get a pass each, so a failure still points at one change.
 
 ## Step 4 — Verify
 
@@ -110,9 +111,10 @@ ITERATION 1 — RESULTS:
 [✗] tests — 2 failures: UserForm.test.tsx:47
 ```
 
-Multi-file, or touching auth / money / data: once green, have a fresh-context
-reviewer see only the diff and the criteria (compounding-engineering §4) and
-prove the behavior changed — not agree it looks right.
+Touching auth / money / data: once green, have a fresh-context reviewer see
+only the diff and the criteria and prove the behavior changed — not agree it
+looks right. Ask for gaps that affect correctness, not style: a reviewer
+asked to find problems always finds some.
 
 All pass → Step 6. Any failure → Step 5.
 
@@ -140,9 +142,10 @@ Not verified: staging deploy (no credentials); log check never seen red.
 
 Name what you did not verify, any check whose strength you doubt, and any
 departure from the stated approach — a departure never applies to criteria,
-leash or stop conditions. For app/UI changes, suggest the user run `/verify`.
-Unverified-and-said-so is honest work; unverified-and-unmentioned is a false
-claim.
+leash or stop conditions. For app/UI changes, suggest the user run `/verify`,
+and `/run-skill-generator` once per project if launching the app took manual
+steps. Unverified-and-said-so is honest work; unverified-and-unmentioned is a
+false claim.
 
 ## Running unattended
 
@@ -161,7 +164,7 @@ with the locked criteria written to a file first.
 - ✗ "Should work now" / "let me know if it works." → Verify it yourself.
 - ✗ Trusting a check that has only ever been green.
 - ✗ Reading blank output as a pass.
-- ✗ Batching five changes, then verifying once.
+- ✗ Batching changes behind a check that can't tell them apart.
 - ✗ Taking a subagent's "done" as evidence.
 - ✗ Weakening a failing check or editing assertions to match broken output —
   allowed only by stating why the CHECK, not the code, was wrong.
@@ -171,7 +174,4 @@ with the locked criteria written to a file first.
 - **goal-contract** — if a contract exists, Step 1 consumes its CHECKS as-is.
 - **recon-first** — ground truth before Step 3 touches unfamiliar code.
 - **two-strike-debug** — takes over when Step 5 sees a repeated failure.
-- **verification-before-completion** — the one-shot gate when claiming done.
 - **adversarial-verify** — filters the findings a Step 4 reviewer returns.
-- **compounding-engineering** — §2 automates a thrice-run check; §4 is Step 4's
-  fresh-eyes reviewer.
