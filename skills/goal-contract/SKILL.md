@@ -7,8 +7,8 @@ description: >
   "build", "add", "migrate", "įgyvendink", "padaryk", "sukurk", "pridėk",
   "pagerink". Invoke even when the user doesn't ask for planning — any
   implementation request without explicit acceptance checks qualifies.
-  Not for: answering questions, explaining code, open-ended ideation
-  (brainstorming does that), or trivial edits with one obvious check.
+  Not for: answering questions, explaining code, open-ended ideation,
+  or trivial edits with one obvious check.
 ---
 
 # Goal Contract
@@ -66,5 +66,5 @@ check, either invent the check or admit the step is speculative.
 - **universal-loop** executes this contract: its Step 1 consumes CHECKS as-is.
 - **recon-first** runs before edits on unfamiliar code — the contract says
   what "done" is; recon establishes ground truth of what exists.
-- **brainstorming** explores WHAT to build; this skill formalizes DONE for
-  work already decided.
+- Deciding WHAT to build comes first; this skill formalizes DONE for work
+  already decided.

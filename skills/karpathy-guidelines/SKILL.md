@@ -100,7 +100,7 @@ Sonnet it added refusal bias.
 ## Related skills
 
 - **universal-loop** — the execute-verify iteration engine for §4.
-- **compounding-engineering** — process-level discipline across sessions;
-  these guidelines are code-level.
+- **Compounding Engineering** (CLAUDE.md) — process-level discipline across
+  sessions; these guidelines are code-level.
 - **writing-claude-md** — the same Claude 5 encoding principles applied to
   instruction files.

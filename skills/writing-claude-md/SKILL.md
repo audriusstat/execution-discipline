@@ -162,8 +162,8 @@ this report is indistinguishable from content loss.
 
 - **skill-creator** — authoring the skills that extracted procedures move into
 - **universal-loop** — the execute-verify engine for running this audit
-- **compounding-engineering** — the correction-to-rule pipeline that feeds
-  legitimate CLAUDE.md entries
+- **Compounding Engineering** (CLAUDE.md) — the correction-to-rule pipeline
+  that feeds legitimate CLAUDE.md entries
 
 ## Sources (all official Anthropic, current as of 2026-07)
 

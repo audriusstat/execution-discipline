@@ -7,7 +7,7 @@ description: >
   "are these real", "kurie tikri", "patikrink radinius", "ar tikrai taip".
   Invoke proactively before presenting audit or review results to the user.
   Not for: raw discovery (agent-fanout), or verifying your own single
-  change (universal-loop and verification-before-completion cover that).
+  change (universal-loop covers that).
 ---
 
 # Adversarial Verify
@@ -62,5 +62,5 @@ source wasn't read?" Its findings are the next work wave, not footnotes.
 ## Relationship to other skills
 
 - **agent-fanout** produces the findings this skill filters.
-- **verification-before-completion** is the final gate for your OWN work;
+- **universal-loop** (Step 6) is the final gate for your OWN work;
   this skill is for claims produced by review at scale.
