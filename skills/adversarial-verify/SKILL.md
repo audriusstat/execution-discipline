@@ -21,7 +21,8 @@ list of survivors beats a long list of maybes.
 
 ## Core move — the skeptic panel
 
-For each finding, spawn N independent skeptics whose task is to REFUTE it:
+Spawn independent skeptics whose task is to REFUTE each finding — one agent
+per lens, each taking the whole list:
 
 > "Try to refute this claim: <finding>. Look for reasons it is wrong,
 > unreproducible, or misread. If uncertain, default to refuted=true."
@@ -42,8 +43,8 @@ can't.
   one that produced the finding — self-review confirms its own assumptions.
 - **Default to refuted.** A skeptic who "can't rule it out" has not
   confirmed anything.
-- **Scale to stakes**: quick check → 1 skeptic per finding; audit going to
-  a decision-maker → 3–5 lenses per finding.
+- **Scale to stakes**: quick check → one skeptic for the whole list; audit
+  going to a decision-maker → 3–5 lenses, one agent each.
 - **No silent caps**: sampled? truncated? Say what was dropped.
 
 ## Completeness critic — the last layer

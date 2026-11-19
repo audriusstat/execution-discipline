@@ -15,7 +15,7 @@ loss on coding evals.
 | Anti-laziness / thoroughness prompts | "if in doubt, use", "always use [tool]", "default to using", "be thorough" as a blanket | tools that undertriggered on older models trigger appropriately now; this language causes overtriggering |
 | Conservatism framing | "be conservative", "only report high-severity" | followed literally — the model genuinely reports less; ask for everything and filter separately |
 | Emphasis as adherence tool | "IMPORTANT", "YOU MUST", "CRITICAL", "NEVER"/"ALWAYS" in caps | newer models are more responsive to instructions; aggressive language causes overtriggering — dial back to plain phrasing with a reason |
-| Reasoning-echo instructions | "show your thinking", "explain your reasoning step by step", "transcribe your thought process" | can trigger the reasoning_extraction refusal classifier on Fable 5, causing fallbacks to Opus 4.8 |
+| Reasoning-echo instructions | "show your thinking", "explain your reasoning step by step", "transcribe your thought process" | can be declined as a `reasoning_extraction` refusal on Claude 5-generation models (Opus 5.5 included); no fallback retries that category — ask for a short explanation of the answer instead |
 | Prescriptive step-by-step plans for reasoning | hand-written thinking scripts | "Claude's reasoning frequently exceeds what a human would prescribe" — prefer general instructions |
 
 ## The add list — what now needs explicit calibration

@@ -5,8 +5,7 @@ description: >
   fix, refactor, migration, config — BEFORE the first edit, especially when
   the request is vague ("make it work", "improve X"). Triggers: "implement",
   "build", "add", "migrate", "įgyvendink", "padaryk", "sukurk", "pridėk",
-  "pagerink". Invoke even when the user doesn't ask for planning — any
-  implementation request without explicit acceptance checks qualifies.
+  "pagerink".
   Not for: answering questions, explaining code, open-ended ideation,
   or trivial edits with one obvious check.
 ---

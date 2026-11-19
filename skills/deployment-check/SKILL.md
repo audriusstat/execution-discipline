@@ -30,9 +30,8 @@ Before running checks, answer these questions by reading the project files:
    `docker-compose.prod.yml`, etc. in the project root and subdirectories.
 2. **Health endpoint** — check `docker-compose.yml` for `healthcheck:` stanzas,
    README for a `/health`, `/status`, or `/ping` route, or any framework-specific
-   health URL. If you can't find one, ask the user before continuing:
-   > "I couldn't detect a health endpoint in the project. Is there one? (e.g., /health, /status, /ping)
-   > Or should I skip the health check for this project?"
+   health URL. If none exists, run the other checks and name the missing
+   health check in the final summary as not verified.
 3. **Services to check** — list all services defined in the compose file.
 4. **Secret patterns** — collect any known env var names from `.env.example`,
    `docker-compose.yml`, or README that should never appear in output (e.g., passwords,
@@ -43,6 +42,7 @@ Before running checks, answer these questions by reading the project files:
 ## Check 1 — Docker build
 
 ```bash
+set -o pipefail   # otherwise $? is tee's status and is always 0
 docker build . 2>&1 | tee /tmp/docker-build-output.txt
 echo "Exit code: $?"
 ```
@@ -119,8 +119,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:<PORT>/<health-path>
 
 **Show proof:** Print the curl command used and the status code returned.
 
-If no health endpoint exists and the user confirmed to skip: note this explicitly in
-the final summary.
+If no health endpoint exists: note this explicitly in the final summary.
 
 ---
 
@@ -130,16 +129,19 @@ This check has three parts.
 
 ### 4a — Build output scan
 ```bash
-grep -iE "(password|secret|api.?key|token|private.?key|auth.?key)\s*[:=]\s*\S+" \
-  /tmp/docker-build-output.txt /tmp/compose-logs.txt && echo "SECRETS FOUND" || echo "Clean"
+command grep -a -c -iE "(password|secret|api.?key|token|private.?key|auth.?key)\s*[:=]\s*\S+" \
+  /tmp/docker-build-output.txt /tmp/compose-logs.txt
 ```
+Pass: both files listed, each with count 0. A missing file prints an error, not a
+count — that means the scan did not run.
 
 ### 4b — Committed files scan
 Check whether any `.env` files (not `.env.example`) are tracked by git:
 ```bash
-git ls-files | grep -E "^\.env$|^\.env\." | grep -v "\.example$|\.sample$|\.template$"
+git ls-files | command grep -a -E '(^|/)\.env($|\.)' | command grep -a -c -v -E '\.(example|sample|template)$'
 ```
-Any result here is a **hard failure** — `.env` files must not be committed.
+A count above 0 is a **hard failure** — `.env` files must not be committed
+(drop `-c` to list them).
 
 Also scan recently modified files for hardcoded secrets:
 ```bash
@@ -149,9 +151,12 @@ git diff HEAD --name-only | xargs grep -lE \
 
 ### 4c — Docker image layer scan
 ```bash
-# Check if any secret-like strings baked into image layers
-docker history --no-trunc $(docker compose images -q | head -1) 2>/dev/null | \
-  grep -iE "(password|secret|api.?key|token)" | head -20
+# Count secret-like strings baked into the layers of every compose image
+imgs=($(docker compose images -q))
+echo "images: ${#imgs[@]}"   # 0 = scan did not run, not a pass
+for img in "${imgs[@]}"; do
+  echo "$img: $(docker history --no-trunc "$img" | command grep -a -c -iE '(password|secret|api.?key|token)')"
+done
 ```
 
 **Pass criteria:**

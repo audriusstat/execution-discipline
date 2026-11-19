@@ -50,8 +50,9 @@ Does answering require reading more than you need to retain?
 - **Loop-until-dry convergence**: dedupe new findings against everything
   SEEN, not just accepted ones — otherwise rejected findings reappear every
   wave and the loop never terminates.
-- **Scale to the ask**: "check" → 2–3 agents; "thorough audit" → a large
-  fleet plus an adversarial-verify layer.
+- **Scale to the work-list, not the verb**: one agent per genuinely
+  independent, sizeable track; one agent when one can cover the list. Add an
+  adversarial-verify layer when the result feeds a decision.
 
 ## Discipline after delegating
 

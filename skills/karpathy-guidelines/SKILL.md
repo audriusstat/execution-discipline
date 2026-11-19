@@ -74,8 +74,8 @@ unnoticed for months.*
 
 ## Appendix — v1 prescriptive form, for weak-model delegation
 
-When delegating to haiku-tier models (the smallest/cheapest tier, e.g.
-Haiku 4.5, typically run as subagents), include the relevant rules below
+When delegating to haiku-tier models (the smallest/cheapest tier, typically
+run as subagents), include the relevant rules below
 verbatim in the delegation prompt. On frontier models the judgment form above
 is enough; benchmarks showed no gain from the explicit form there, and on
 Sonnet it added refusal bias.
