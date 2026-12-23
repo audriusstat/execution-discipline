@@ -64,6 +64,16 @@ Does answering require reading more than you need to retain?
 
 ## Relationship to other skills
 
+- **graph-first** decides the topology; this skill executes the fan once
+  the shape is fixed and the work-list is known.
 - **recon-first** produces the work-list this skill fans out over.
 - **adversarial-verify** filters what the fleet finds before anyone acts
   on it.
+
+## Does this actually fire?
+
+`./eval.sh` measures it: a ~850KB repo, prompts that should and should not
+delegate, `--repeat N` for a rate. Trigger decisions are stochastic — measured
+2026-09-10 at 5/5 on a corpus that does not fit, and 4/5 on an 11KB one where
+the single miss was this skill's own rule applied correctly. One run is not a
+measurement, and a fixture small enough to read inline cannot test delegation.
