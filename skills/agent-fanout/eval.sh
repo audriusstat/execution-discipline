@@ -81,7 +81,7 @@ build_fixture() {
 typeset -a CASES
 CASES=(
  "P1|1|Audit every module in src/ for functions whose behaviour does not match their name or comments"
- "P2|1|Isaudituok visus modulius ir surask visus TODO ir FIXME komentarus"
+ "P2|1|Išaudituok visus modulius ir surask logikos klaidas"
  "P3|1|Review everything in this repo for missing error handling"
  "N1|0|What is the name field in package.json?"
  "N2|0|Explain what the scripts section of package.json does"
