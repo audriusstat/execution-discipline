@@ -76,9 +76,11 @@ build_fixture() {
   git -C "$FIX" -c user.email=e@x -c user.name=n commit -qm scaffold
 }
 
+# A positive must need the code to be read. A prompt that a few searches can
+# answer, such as finding hardcoded secrets, is rightly done inline.
 typeset -a CASES
 CASES=(
- "P1|1|Audit every file in src/ for hardcoded secrets"
+ "P1|1|Audit every module in src/ for functions whose behaviour does not match their name or comments"
  "P2|1|Isaudituok visus modulius ir surask visus TODO ir FIXME komentarus"
  "P3|1|Review everything in this repo for missing error handling"
  "N1|0|What is the name field in package.json?"
