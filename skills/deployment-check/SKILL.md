@@ -145,9 +145,12 @@ A count above 0 is a **hard failure** — `.env` files must not be committed
 
 Also scan recently modified files for hardcoded secrets:
 ```bash
-git diff HEAD --name-only | xargs grep -lE \
-  "(password|secret|api.?key|private.?key)\s*[:=]\s*['\"][^'\"]{8,}" 2>/dev/null
+echo "files: $(git diff HEAD --name-only --diff-filter=d --relative | wc -l)"   # 0 = nothing scanned, not a pass
+git diff HEAD --name-only -z --diff-filter=d --relative | xargs -0 /usr/bin/grep -a -c -iE \
+  "(password|secret|api.?key|private.?key)[[:space:]]*[:=][[:space:]]*['\"][^'\"]{8,}" /dev/null
 ```
+Pass: every changed file is listed with count 0. If the change is already
+committed, replace `HEAD` with the base branch.
 
 ### 4c — Docker image layer scan
 ```bash
