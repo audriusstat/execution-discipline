@@ -72,8 +72,13 @@ Does answering require reading more than you need to retain?
 
 ## Does this actually fire?
 
-`./eval.sh` measures it: a ~850KB repo, prompts that should and should not
-delegate, `--repeat N` for a rate. Trigger decisions are stochastic — measured
-2026-09-10 at 5/5 on a corpus that does not fit, and 4/5 on an 11KB one where
-the single miss was this skill's own rule applied correctly. One run is not a
+`FIXTURE_REPO=/path/to/repo ./eval.sh` measures it on a copy of real code:
+prompts that should and should not delegate, `--repeat N` for a rate. Without
+`FIXTURE_REPO` it aborts, because the generated corpus is too templated to need
+delegation. The evaluated agent can only read, search, invoke skills and start
+subagents.
+
+Trigger decisions are stochastic — measured 2026-09-10, when the agent still had
+Bash, at 5/5 on a corpus that does not fit, and 4/5 on an 11KB one where the
+single miss was this skill's own rule applied correctly. One run is not a
 measurement, and a fixture small enough to read inline cannot test delegation.

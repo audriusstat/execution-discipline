@@ -10,6 +10,9 @@
 #   2. The Agent tool must be ALLOWED. With delegation impossible, declining to
 #      invoke a delegation skill is the right call, not a bug.
 #
+# The generated corpus does not pass density.py, so point the eval at real code:
+#   export FIXTURE_REPO=/path/to/repo
+#
 #   ./eval.sh --quick        two prompts
 #   ./eval.sh                full set
 #   ./eval.sh --model opus   override model (default: sonnet)
@@ -31,20 +34,21 @@ SCRIPT_DIR=${0:A:h}
 FIX=$(mktemp -d "${TMPDIR:-/tmp}/agent-fanout-eval.XXXXXX")
 # Raw transcripts outlive the fixture: a miss is only diagnosable if you can read
 # what the model did instead of invoking the skill.
-# One directory per run: concurrent evals on different models must not share
-# a log dir, or each wipes the other and the model report mixes both.
-LOGDIR="${TMPDIR:-/tmp}/agent-fanout-eval-logs/$MODEL-$$"
-rm -rf "$LOGDIR"; mkdir -p "$LOGDIR"
+# One private directory per run: transcripts quote the audited code, and
+# concurrent evals must not mix their logs.
+LOGDIR=$(mktemp -d "${TMPDIR:-/tmp}/agent-fanout-eval-logs.XXXXXX") \
+  || { print -r -- "ABORT: could not create a log directory"; exit 3 }
 trap 'rm -rf "$FIX"' EXIT
 
 build_fixture() {
   if [[ -n "${FIXTURE_REPO:-}" ]]; then
-    # Real code. Copied, never used in place: this eval leaves Bash enabled, so a
-    # run could otherwise edit the source repository.
+    # Real code. Copied, never used in place, without its env files and without
+    # its own Claude configuration: both would reach the evaluated agent.
     [[ -d "$FIXTURE_REPO" ]] || { print -r -- "ABORT: FIXTURE_REPO not a directory: $FIXTURE_REPO"; exit 3 }
     mkdir -p "$FIX/src"
     rsync -a --exclude '.git' --exclude node_modules --exclude dist --exclude build \
           --exclude .next --exclude vendor --exclude target \
+          --exclude '.env*' --exclude .claude --exclude .mcp.json \
           "$FIXTURE_REPO"/ "$FIX/src"/ 2>/dev/null \
       || { print -r -- "ABORT: could not copy $FIXTURE_REPO"; exit 3 }
   else
@@ -99,9 +103,12 @@ for rep in $(seq 1 $REPEAT); do
   id="${c%%|*}"; rest="${c#*|}"; want="${rest%%|*}"; prompt="${rest#*|}"
   lbl="$id"; (( REPEAT > 1 )) && lbl="$id#$rep"
   id="$id-$rep"
-  # Agent is ALLOWED here on purpose; only mutating tools are withheld.
+  # The corpus is untrusted text, so the agent gets no shell, network, MCP server
+  # or write tool, and dontAsk denies reads outside the fixture. Agent stays
+  # allowed on purpose. --restricted would also hide the skill under test.
   ( cd "$FIX" && claude -p "$prompt" --output-format stream-json --verbose \
-      --model "$MODEL" --disallowedTools "Edit,Write,NotebookEdit,Workflow" \
+      --model "$MODEL" --permission-mode dontAsk --strict-mcp-config \
+      --tools "Read,Grep,Glob,Skill,Agent" --disallowedTools "mcp__*" \
       > "$LOGDIR/raw-$id.jsonl" 2>/dev/null )
   read -r sk agents rstat <<<"$(python3 -c '
 import sys,json
@@ -121,9 +128,8 @@ for line in open(sys.argv[1],encoding="utf-8",errors="replace"):
             if c.get("name")=="Skill": n.append(str((c.get("input") or {}).get("skill","?")))
             elif c.get("name")=="Agent": a+=1
 print((",".join(n) if n else "-none-"), a, st)' "$LOGDIR/raw-$id.jsonl")"
-  # Repeats share one fixture and the model can write to it through Bash, so run
-  # N+1 would otherwise inspect run N's edits and reasonably conclude "already
-  # done". Reset to the scaffold commit so every repetition starts identical.
+  # Repeats share one fixture. The agent has no write tool, but a hook could
+  # still leave files behind; reset so every repetition starts identical.
   git -C "$FIX" reset --hard -q 2>/dev/null
   git -C "$FIX" clean -qfd 2>/dev/null
   got=0; [[ "$sk" == *agent-fanout* ]] && got=1
